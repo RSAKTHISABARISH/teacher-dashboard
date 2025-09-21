@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teacher Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+    .dashboard {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    tr:hover { background: #f9f9f9; }
+    .status-present { color: green; font-weight: bold; }
+    .status-absent { color: red; font-weight: bold; }
+    .summary {
+      margin-top: 20px;
+      padding: 10px;
+      background: #eef;
+      border-radius: 4px;
+    }
+    .actions button {
+      padding: 5px 10px;
+      margin-right: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <div class="header">
+      <h2>Teacher Dashboard</h2>
+      <div>
+        <strong>Date:</strong>
+        <input type="date" id="attDate">
+      </div>
+    </div>
+
+    <table id="studentsTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Student ID</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="summary" id="summaryDiv"></div>
+  </div>
+
+  <script>
+    // Sample student data
+    const students = [
+      { id: "S101", name: "Alice Kumar", status: "" },
+      { id: "S102", name: "Bob Singh", status: "" },
+      { id: "S103", name: "Carol Rao", status: "" },
+      { id: "S104", name: "Deepak Menon", status: "" },
+      { id: "S105", name: "Esha Sharma", status: "" }
+    ];
+
+    const tableBody = document.querySelector("#studentsTable tbody");
+    const summaryDiv = document.getElementById("summaryDiv");
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+      let present = 0, absent = 0;
+
+      students.forEach((s, i) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td class="${s.status === 'Present' ? 'status-present' : s.status === 'Absent' ? 'status-absent' : ''}">
+            ${s.status || "Not Marked"}
+          </td>
+          <td class="actions">
+            <button onclick="markStatus(${i}, 'Present')">Present</button>
+            <button onclick="markStatus(${i}, 'Absent')">Absent</button>
+          </td>
+        `;
+
+        tableBody.appendChild(row);
+
+        if (s.status === "Present") present++;
+        if (s.status === "Absent") absent++;
+      });
+
+      summaryDiv.textContent =
+        `Total: ${students.length} | Present: ${present} | Absent: ${absent}`;
+    }
+
+    function markStatus(index, status) {
+      students[index].status = status;
+      renderTable();
+    }
+
+    // Set today’s date
+    document.getElementById("attDate").value = new Date().toISOString().split("T")[0];
+
+    // Initial render
+    renderTable();
+  </script>
+</body>
+</html>
